@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveMind - 增强风险分析可视化</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="{{ url_for('static', filename='js/simple_visualization.js') }}"></script>
+    
+    <!-- 简化的可视化测试代码 -->
+    <script>
+        // 页面加载后执行简化可视化测试
+        window.addEventListener('load', function() {
+            console.log('🚀 页面加载完成，初始化简化可视化...');
+            setTimeout(() => {
+                if (typeof initializeSimpleVisualization === 'function') {
+                    const success = initializeSimpleVisualization();
+                    console.log('✅ 简化可视化初始化:', success ? '成功' : '失败');
+                } else {
+                    console.error('❌ 简化可视化函数未找到');
+                }
+            }, 200);
+        });
+    </script>
+</head>
+<body>
+    <div id="app">
+        <!-- 头部控制面板 -->
+                <!-- 数据导入面板 -->
+        <div class="control-panel" id="data-panel">
+            <h3>📊 数据导入</h3>
+            
+            <div class="instructions" style="background: #e3f2fd; padding: 10px; margin-bottom: 15px; border-radius: 5px; font-size: 14px;">
+                <strong>使用说明:</strong><br>
+                1. 选择一个记录 (01-60)<br>
+                2. 点击 <strong style="color: #4CAF50;">🚀 加载记录</strong> 按钮<br>
+                3. 等待数据处理完成<br>
+                4. 使用时间控制观看可视化
+            </div>
+            
+            <!-- 记录选择 -->
+            <div class="control-group">
+                <label>选择记录:</label>
+                <select id="recording-select">
+                    <option value="">加载中...</option>
+                </select>
+                <button id="load-recording-btn" class="control-btn" style="background: #4CAF50; color: white; font-weight: bold;">🚀 加载记录</button>
+            </div>
+            
+            <!-- 记录信息显示 -->
+            <div id="recording-info" style="display: none;">
+                <h4>记录信息</h4>
+                <div id="recording-details"></div>
+            </div>
+            
+            <!-- 地图信息显示 -->
+            <div id="map-info" style="display: none;">
+                <h4>地图信息</h4>
+                <div id="map-details"></div>
+            </div>
+            
+            <!-- 加载选项 -->
+            <div class="control-group">
+                <label>最大帧数:</label>
+                <input type="number" id="max-frames" value="1000" min="100" max="5000" step="100">
+            </div>
+            <div class="control-group">
+                <label>最大车辆数:</label>
+                <input type="number" id="max-vehicles" value="50" min="10" max="200" step="10">
+            </div>
+            
+            <!-- 数据状态 -->
+            <div id="data-status" class="status-indicator" style="background: #fff3cd; padding: 10px; border-radius: 5px; margin-top: 15px;">
+                <span class="status-dot" id="data-status-dot" style="background: #ffc107;"></span>
+                <span id="data-status-text" style="font-weight: bold;">未加载数据 - 请选择记录并点击加载</span>
+            </div>
+        </div>
+
+        <!-- 时间控制面板 -->
+        <header class="control-panel"
+            <div class="panel-section">
+                <h1>🚗 DriveMind 风险分析可视化</h1>
+            </div>
+            
+            <div class="panel-section">
+                <label for="recording-select">选择记录:</label>
+                <select id="recording-select">
+                    <option value="">加载中...</option>
+                </select>
+                <button id="load-btn" onclick="loadData()">加载数据</button>
+            </div>
+            
+            <div class="panel-section">
+                <label for="time-slider">时间控制:</label>
+                <input type="range" id="time-slider" min="0" max="100" value="0" disabled>
+                <span id="time-display">00:00 / 00:00</span>
+            </div>
+            
+            <div class="panel-section">
+                <button id="play-btn" onclick="togglePlayback()" disabled>▶️ 播放</button>
+                <button id="reset-btn" onclick="resetAnimation()" disabled>🔄 重置</button>
+                <label>
+                    <input type="range" id="speed-slider" min="0.1" max="3" step="0.1" value="1">
+                    <span id="speed-display">速度: 1.0x</span>
+                </label>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 3D 可视化区域 -->
+            <div class="visualization-container">
+                <div id="three-container">
+                    <div id="loading-placeholder" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; background: #1a1a1a; color: #fff; text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 20px;">🎯</div>
+                        <h2 style="margin-bottom: 10px;">DriveMind 3D 可视化</h2>
+                        <p style="color: #aaa; margin-bottom: 20px;">请先选择记录并加载数据</p>
+                        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; max-width: 400px;">
+                            <strong>📋 操作步骤:</strong><br>
+                            1. 在左侧选择一个记录 (01-60)<br>
+                            2. 点击 "🚀 加载记录" 按钮<br>
+                            3. 等待数据处理完成<br>
+                            4. 在此区域观看3D可视化
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 图例和信息面板 -->
+                <div class="info-panel">
+                    <div class="legend">
+                        <h3>图例</h3>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4CAF50;"></div>
+                            <span>正常行驶</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #FFC107;"></div>
+                            <span>中等风险</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #FF5722;"></div>
+                            <span>高风险</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #D32F2F;"></div>
+                            <span>极度危险</span>
+                        </div>
+                    </div>
+                    
+                    <div class="current-info">
+                        <h3>当前状态</h3>
+                        <div id="current-time">时间: 00:00</div>
+                        <div id="active-vehicles">活跃车辆: 0</div>
+                        <div id="current-events">当前事件: 无</div>
+                        <div id="nc-field-value">NC Field: 0.000</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 侧边栏：数据面板 -->
+            <aside class="data-panel">
+                <!-- 事件列表 -->
+                <div class="panel-card">
+                    <h3>🚨 风险事件</h3>
+                    <div id="events-list" class="events-container">
+                        <p class="no-data">暂无数据</p>
+                    </div>
+                </div>
+
+                <!-- NC Field 图表 -->
+                <div class="panel-card">
+                    <h3>📈 NC Field 时序图</h3>
+                    <canvas id="nc-field-chart"></canvas>
+                </div>
+
+                <!-- 统计信息 -->
+                <div class="panel-card">
+                    <h3>📊 统计信息</h3>
+                    <div id="statistics">
+                        <div class="stat-item">
+                            <span class="stat-label">总事件数:</span>
+                            <span class="stat-value" id="total-events">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Critical事件:</span>
+                            <span class="stat-value critical" id="critical-events">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">车辆数量:</span>
+                            <span class="stat-value" id="vehicle-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">总时长:</span>
+                            <span class="stat-value" id="total-duration">00:00</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- 状态栏 -->
+        <footer class="status-bar">
+            <div class="status-section">
+                <span id="loading-status">就绪</span>
+            </div>
+            <div class="status-section">
+                <span id="performance-info">FPS: 60</span>
+            </div>
+        </footer>
+
+        <!-- 事件详情模态框 -->
+        <div id="event-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeEventModal()">&times;</span>
+                <h2>事件详情</h2>
+                <div id="event-details">
+                    <!-- 事件详情将在这里显示 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/visualization.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>
