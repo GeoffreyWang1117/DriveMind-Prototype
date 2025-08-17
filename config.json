@@ -1,0 +1,31 @@
+{
+  "performance_mode": "balanced",
+  "enable_llm": false,
+  "safety_threshold": 0.6,
+  "llm_config": {
+    "model": "gpt-3.5-turbo",
+    "temperature": 0.3,
+    "max_tokens": 500,
+    "api_key": null
+  },
+  "data_paths": {
+    "highd": "/home/coder-gw/autodrive/highD-dataset/data",
+    "ind": "/home/coder-gw/autodrive/inD-dataset/data", 
+    "round": "/home/coder-gw/autodrive/round-dataset/data"
+  },
+  "output_paths": {
+    "results": "./results",
+    "reports": "./reports",
+    "corpus": "./corpus",
+    "visualizations": "./visualizations"
+  },
+  "analysis_config": {
+    "max_recordings_per_dataset": 5,
+    "default_frame_range": [1, 100],
+    "risk_thresholds": {
+      "low": 0.3,
+      "medium": 0.6,
+      "high": 0.8
+    }
+  }
+}

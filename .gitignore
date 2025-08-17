@@ -1,0 +1,313 @@
+# DriveMind .gitignore
+
+# 环境变量和密钥文件
+.env
+.env.local
+.env.production
+.env.staging
+*.key
+api_keys.txt
+secrets.json
+
+# Python 缓存文件
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.env.local
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ========================
+# DriveMind Specific Files
+# ========================
+
+# Large dataset files (should not be in repo)
+highd-dataset/
+inD-dataset/
+round-dataset/
+NGSIM/
+exiD-dataset*/
+
+# Generated outputs and results
+outputs/
+logs/
+local_demo/visualization_output/
+highd_risk_analysis_results/
+decision_evaluation/evaluation_results/
+backups/
+
+# Performance and test results
+performance_test_results.json
+project_status_report.json
+enhanced_risk_analysis_results.json
+
+# Large media files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.avi
+*.mov
+*.wmv
+*.flv
+*.mkv
+
+# Model files and checkpoints  
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.pkl
+*.pickle
+*.model
+*.weights
+
+# Data files (raw datasets should not be committed)
+*.csv
+*.npy
+*.npz
+*.parquet
+*.h5df
+*.hdf5
+
+# Configuration files with sensitive data
+config_local.json
+secrets.json
+.env.production
+.env.development
+
+# Temporary and cache files
+temp/
+tmp/
+cache/
+.cache/
+*.tmp
+*.temp
+
+# OS and editor specific
+*.orig
+*.rej
+.directory
+.gdb_history
+
+# Compiled extensions
+*.so
+*.dylib
+*.dll
+
+# Logs and debugging
+*.log
+*.out
+*.err
+debug.txt
+trace.txt
+
+# Package manager
+node_modules/
+package-lock.json
+yarn.lock
+
+# Documentation build
+docs/build/
+sphinx_build/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Deployment
+deploy/
+k8s/
+docker-compose.override.yml
+
+# Sensitive documentation (internal notes)
+INTERNAL_NOTES.md
+TODO_PRIVATE.md
+RESEARCH_NOTES.md
+
+# 虚拟环境
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# 输出和日志文件
+outputs/
+logs/
+*.log
+results/
+reports/
+corpus/
+visualizations/
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+.pytest_cache/
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 数据文件 (可选，如果数据集很大)
+# data/
+# *.csv
+# *.pickle
+# *.pkl
+
+# 模型文件
+models/
+checkpoints/
+*.pth
+*.onnx
+*.trt
