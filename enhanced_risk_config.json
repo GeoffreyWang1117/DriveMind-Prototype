@@ -1,0 +1,186 @@
+{
+  "analysis_config": {
+    "sampling_rate": 25,
+    "description": "highD数据集25Hz采样频率配置",
+    
+    "risk_thresholds": {
+      "nc_field": {
+        "low": 0.001,
+        "moderate": 0.005,
+        "high": 0.008,
+        "critical": 0.01,
+        "description": "NC_Field风险阈值，基于风险场强计算"
+      },
+      "ttc": {
+        "critical": 1.5,
+        "high": 2.5,
+        "moderate": 4.0,
+        "description": "时间到碰撞(TTC)阈值，单位秒"
+      },
+      "deceleration": {
+        "emergency": -5.0,
+        "strong": -3.0,
+        "moderate": -2.0,
+        "description": "减速度阈值，单位m/s²，负值表示减速"
+      }
+    },
+    
+    "duration_requirements": {
+      "critical": {
+        "min_frames": 8,
+        "max_frames": 15,
+        "description": "Critical风险持续时间要求：0.32-0.6秒"
+      },
+      "high": {
+        "min_frames": 5,
+        "max_frames": 20,
+        "description": "High风险持续时间要求：0.2-0.8秒"
+      },
+      "moderate": {
+        "min_frames": 3,
+        "max_frames": 25,
+        "description": "Moderate风险持续时间要求：0.12-1.0秒"
+      },
+      "low": {
+        "min_frames": 1,
+        "max_frames": 50,
+        "description": "Low风险持续时间要求：0.04-2.0秒"
+      }
+    },
+    
+    "event_detection": {
+      "frame_gap_tolerance": 2,
+      "description": "连续事件合并时允许的最大帧间隔",
+      
+      "trajectory_crossing": {
+        "look_ahead_frames": 5,
+        "proximity_threshold": 3.0,
+        "description": "轨迹交叉检测：前瞻5帧，3米内认为有交叉风险"
+      },
+      
+      "vehicle_interaction": {
+        "max_distance": 50.0,
+        "description": "车辆间风险交互的最大距离，单位米"
+      }
+    },
+    
+    "decision_making": {
+      "confidence_weights": {
+        "duration_factor": 0.3,
+        "multi_indicator_factor": 0.4,
+        "risk_level_factor": 0.3,
+        "description": "置信度计算权重分配"
+      },
+      
+      "action_mapping": {
+        "critical": {
+          "emergency_braking": "emergency_brake",
+          "trajectory_crossing": "emergency_steer",
+          "default": "emergency_brake"
+        },
+        "high": {
+          "close_following": "brake",
+          "trajectory_crossing": "brake_and_steer",
+          "default": "brake"
+        },
+        "moderate": {
+          "ttc_low": "decelerate",
+          "default": "monitor"
+        },
+        "low": {
+          "default": "maintain"
+        }
+      }
+    },
+    
+    "validation": {
+      "ground_truth_actions": [
+        "brake",
+        "lane_change", 
+        "accelerate",
+        "maintain"
+      ],
+      "accuracy_calculation": {
+        "method": "exact_match",
+        "description": "建议与真值的匹配方法"
+      }
+    }
+  },
+  
+  "data_processing": {
+    "highd_dataset": {
+      "column_mapping": {
+        "id": "trackId",
+        "x": "xCenter",
+        "y": "yCenter"
+      },
+      "required_columns": [
+        "frame",
+        "trackId", 
+        "xCenter",
+        "yCenter",
+        "xVelocity",
+        "yVelocity"
+      ]
+    },
+    
+    "synthetic_nc_field": {
+      "density_weight": 0.005,
+      "speed_weight": 0.005,
+      "noise_level": 0.002,
+      "risk_events_count": 3,
+      "description": "合成NC_Field数据的参数配置"
+    }
+  },
+  
+  "performance": {
+    "batch_processing": {
+      "max_recordings": 5,
+      "chunk_size": 1000,
+      "description": "批量处理的性能参数"
+    },
+    
+    "memory_optimization": {
+      "max_frames_per_analysis": 10000,
+      "max_vehicles_per_analysis": 100,
+      "description": "内存优化参数，避免大数据集内存溢出"
+    }
+  },
+  
+  "output": {
+    "results_directory": "highd_risk_analysis_results",
+    "file_formats": ["json"],
+    "include_raw_data": false,
+    "include_validation_details": true,
+    
+    "report_sections": [
+      "analysis_summary",
+      "risk_distribution", 
+      "event_details",
+      "validation_results",
+      "performance_metrics"
+    ]
+  },
+  
+  "experimental": {
+    "advanced_features": {
+      "lane_change_detection": true,
+      "multi_vehicle_interaction": true,
+      "weather_compensation": false,
+      "description": "实验性功能开关"
+    },
+    
+    "research_parameters": {
+      "aeb_fcw_compatibility": true,
+      "adas_integration_ready": true,
+      "real_time_capable": true
+    }
+  },
+  
+  "version_info": {
+    "config_version": "1.0.0",
+    "analyzer_version": "1.0.0",
+    "last_updated": "2025-08-15",
+    "author": "DriveMind Enhanced Risk Analysis System"
+  }
+}
